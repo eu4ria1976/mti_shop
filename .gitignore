@@ -1,0 +1,68 @@
+# Python
+mti/__pycache__/
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+*.egg-info/
+*.egg
+*.manifest
+*.spec
+
+# Virtual environments
+.env
+.venv
+env/
+venv/
+ENV/
+env.bak/
+venv.bak/
+oscar/
+
+# Django
+*.log
+db.sqlite3
+media/
+static/
+staticfiles/
+whoosh_index/
+fixtures/
+mti/static/
+mti/staticfiles/
+mti/whoosh_index/
+Dockerfile/
+.dockerignore
+mti/settings/dev.py
+mti/settings/production.py
+
+# Migrations (optional - uncomment if you don't want them in Git)
+# */migrations/*.py
+# !*/migrations/__init__.py
+
+# Secrets
+*.env
+*.secret
+
+# Testing / coverage
+.coverage
+coverage.xml
+htmlcov/
+.pytest_cache/
+nosetests.xml
+test.db
+
+# Editors / IDEs
+.vscode/
+.idea/
+*.swp
+*~
+.DS_Store
+Thumbs.db
+
+# Package managers
+pip-log.txt
+pip-delete-this-directory.txt
+
+# System files
+*.bak
+*.tmp
