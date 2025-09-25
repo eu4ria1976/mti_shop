@@ -19,9 +19,10 @@ This project is configured for deployment to [Render](https://render.com), a clo
 
 3. **Configure the deployment**:
    - Environment: Python
-   - Build Command: `pip install -r requirements.txt && python manage.py collectstatic --noinput`
-   - Start Command: `gunicorn mti.wsgi:application --bind 0.0.0.0:$PORT`
+   - Build Command: `pip install -r requirements.txt && python manage.py collectstatic --noinput --settings=mti.settings.production`
+   - Start Command: `gunicorn mti.wsgi:application --bind 0.0.0.0:$PORT --settings=mti.settings.production`
    - Environment Variables:
+     - `DJANGO_SETTINGS_MODULE`: `mti.settings.production`
      - `DEBUG`: `False`
      - `SECRET_KEY`: (generate a new one or let Render generate it)
 
