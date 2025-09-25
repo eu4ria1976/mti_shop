@@ -22,7 +22,7 @@ oscar/
 # Django
 *.log
 db.sqlite3
-media/
+# media/
 static/
 staticfiles/
 whoosh_index/

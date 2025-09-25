@@ -1,3 +1,4 @@
+dj-database-url==2.3.0
 annotated-types==0.7.0
 anyascii==0.3.3
 asgiref==3.9.1

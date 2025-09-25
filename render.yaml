@@ -1,0 +1,22 @@
+services:
+- type: web
+  name: mti-shop
+  env: python
+  buildCommand: |
+    pip install -r requirements.txt
+    python manage.py collectstatic --noinput
+  startCommand: gunicorn mti.wsgi:application
+  envVars:
+  - key: DATABASE_URL
+    fromDatabase:
+      name: mti-db
+      property: connectionString
+  - key: SECRET_KEY
+    generateValue: true
+  - key: DEBUG
+    value: false
+  region: frankfurt  # Choose region closest to your users
+
+databases:
+- name: mti-db
+  region: frankfurt
