@@ -20,7 +20,7 @@ This project is configured for deployment to [Render](https://render.com), a clo
 3. **Configure the deployment**:
    - Environment: Python
    - Build Command: `pip install -r requirements.txt && python manage.py collectstatic --noinput --settings=mti.settings.production`
-   - Start Command: `gunicorn mti.wsgi:application --bind 0.0.0.0:$PORT --settings=mti.settings.production`
+   - Start Command: `gunicorn mti.wsgi:application --bind 0.0.0:$PORT`
    - Environment Variables:
      - `DJANGO_SETTINGS_MODULE`: `mti.settings.production`
      - `DEBUG`: `False`
@@ -55,6 +55,18 @@ After deployment, you should:
 1. Run initial database migrations (this happens automatically on first deploy)
 2. Create a superuser account to access the admin panel
 3. Configure your domain if needed
+
+### Environment Variables Configuration:
+
+For local development, create a `.env` file based on the `.env.example` file:
+
+```bash
+cp .env.example .env
+```
+
+Then update the values in `.env` with your local development settings.
+
+For Render deployment, you don't need a .env file - the environment variables are set through the Render dashboard.
 
 ### Troubleshooting:
 
